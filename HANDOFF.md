@@ -34,7 +34,8 @@ Priority applied throughout: **retention over hygiene** — no active work dropp
   - Fixed a **live merge-conflict marker in `.gitignore`** (`<<<<<<< HEAD ... >>>>>>> origin/jules-...`) via union resolution (env/secret + DB ignores kept, plus the build-output protections).
   - Retained a **new simplified Node/Express CRM prototype**: `server.js`, `public/{app.js,index.html,styles.css}`, `BUSINESS_PLAN.md` ("Muse Runs The Office" any-business AI CRM concept).
   - **Reverse-merged `origin/main` (v0.14.17)** — the established Next.js + Prisma + TypeScript app. Conflict resolution **prevented regression**: kept origin's rich `package.json` (full toolchain/deps) and README, and wired the retained prototype as an additive `npm run start:proto` (`node server.js`). New concept documented in README ("New direction (WIP)"). Result: established feature set intact AND new artifacts retained. Merge commit `9a44400`.
-- **realestateleadcaller** (`dfbc50e`), **realestateprototype** (`79bf921`): committed agent **memory + session stores** — `.hypercode/`, `.hypernexus/`, `.hypercode-session.json`, `.hypernexus-session.json`, and `data/lancedb/knowledge_memories.lance` — per the explicit retention policy (memory/session **not** gitignored).
+- **realestateleadcaller** (`35b89b8`), **realestateprototype** (`95468bf`): retained agent **memory + session** — `.hypercode/`/`.hypernexus/` memories (redacted), handoffs, and session markers — committed. **Secret-bearing raw stores kept on local disk ONLY, gitignored:** `.hypercode/imported_sessions/` (gzipped raw transcripts), `data/lancedb/`, `*.db`.
+- **SECURITY INCIDENT — leaked API keys (action required):** agent memory (`memories.json`) captured two live secrets: an **OpenRouter key** (`sk-or-v1-…`, 2 uses) and a **Jules key** (`AQ.…`). GitHub secret-scanning **blocked** the first push — the keys were **never committed to any remote**. I redacted the keys from the committed text memory and excluded the binary/raw stores that embed them (kept on disk). **Rotate both keys** — treat OpenRouter + Jules credentials as compromised.
 - **HyperNexus-VRL-4** (`18d5a82`): retained `agents.md` (agent reference doc).
 - **skillzhub** (`c1f15e8`): built binary `worker-go/skillzhub-worker.exe` **kept on disk** (build artifacts not purged), gitignored to keep status clean.
 - **HyperNexus** (HyperNexusllc/HyperNexus): the `local-v1.0.3-work` branch holds **6 unique v1.0.4 feature commits** (VectorStore semantic search, MCP catalog indexing, dashboard UI, Ollama reflection, scratchpad migration, watchdog, Hetzner deploy). Backed up to remote **`backup/local-v1.0.3-work-v1.0.4-features`** (non-destructive, new branch) so the progress is never lost.
@@ -58,6 +59,12 @@ Priority applied throughout: **retention over hygiene** — no active work dropp
 - **realestatecrm** is checked out on branch `FOOM-AI-CRM` (== `main` after the merge). Its nested `apps/*` and the separate `FOOM-AI-CRM` submodule (candlestixxx/FOOM-AI-CRM.git) are distinct trees.
 - **Large-repo fetch failures** (bobgui→bgtk, hyperharness, `invalid index-pack output`) persist from prior cycles; unchanged this session (those upstreams remain ignored per the upstream-feature clause).
 - **`delete_repos.sh`** (root) is a destructive mass repo-deletion utility — **not** a build/setup script. Left untouched and NOT executed. Do not run it during normal sync/build.
+
+## Build Phase (v1.0.51)
+- `aicrm` retained prototype: `node --check server.js` + `public/app.js` pass; boot smoke test serves **HTTP 200** on `http://localhost:4173`. `package.json` valid. Main Next.js app untouched and intact.
+- `VR1` (new project): `python -m pytest tests/` → **7 passed** (1 harmless `asyncio_mode` config warning).
+- No binaries purged (aicrm prototype, `skillzhub/worker-go/skillzhub-worker.exe`, and all build outputs retained on disk).
+- Full cross-stack build of all 60+ submodules (Godot/Unity/Next/Prisma/Go/Python) not executed wholesale this cycle — targeted validation run on projects touched. Recommend a per-stack CI build as a follow-up.
 
 ## Version
 - `VERSION.md`: `1.0.50 -> 1.0.51`. `CHANGELOG.md`, `ROADMAP.md`, `TODO.md`, `STRUCTURAL_MAP.md` synchronized.
