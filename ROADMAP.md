@@ -28,6 +28,7 @@
 - [ ] Execute full system build/deployment sequence.
 
 ## Phase 4: Expansion (In Progress)
+- [x] v1.0.51 sync: FF 12 first-party submodules; forward-merged realestatecrm FOOM universal multi-agent into main; reverse-merged 49 redundant feature branches; retained aicrm prototype + memory/session stores; regenerated STRUCTURAL_MAP to 34 top-level submodules.
 - [x] Re-add relevant submodules: Prank-Deck-AI, bobgui, hyperharness (v1.0.19).
 - [x] Add aicrm (agentic real estate CRM) + HyperNexus orchestration kernel (v1.0.35).
 - [x] Add psychedelic-speech-engine (speech-to-music video pipeline) (v1.0.36).

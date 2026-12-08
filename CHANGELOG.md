@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.0.51] - 2026-12-08
+
+### Repository Synchronization & Intelligent Merge v1.0.51
+
+#### Upstream Tracking & Submodule Sanitization
+- **Fetch All**: `git fetch --all --tags` executed on the root repo and all submodules (recursive). No upstream parent — `candlestixxx/workspace` is not a fork (STEP 1.2 N/A).
+- **Submodule Fast-Forwards** (clean first-party repos caught up to origin):
+  - LegacyLeads +6, brokeragentworkflow +1, excel-legacy-leadgen +1, explorerexedecompiled +3, forclosureworkflow +13, leadG +6, p2p_service_marketplace +1, psychedelic-speech-engine +1, re-agent-workflow-media-1 +2, socialmediacontentplanner +13, techno_platform_detroit +1, unitedbeats +7.
+  - Third-party dependencies (JUCE, ultimatepp, robertpelloni/auto_dj_script, `ww3_game/mcp-servers/*`) left **pinned** — vendored upstream references, not development targets.
+
+#### Dual-Direction Intelligent Merge (candlestixxx scope)
+- **Forward Merge (features -> main)**: `realestatecrm / FOOM-AI-CRM` (ahead=2) fast-forwarded into `main` — retains `src/lib/universal/` FOOM multi-agent system (ai-gateway, digital-team, market-oracle, sectors) + foreclosure datetime normalization + tests. 0 unmerged commits remain.
+- **Reverse Merge (main -> features)**: 49 redundant feature branches (Jules/dependabot/feat) that had **0 unique commits** were fast-forwarded to their `main` to prevent drift (LegacyLeads, Prank-Deck-AI, brokeragentworkflow, explorerexedecompiled, forclosureworkflow, leadG, p2p_service_marketplace, psychedelic-speech-engine, re-agent-workflow-media-1, realestatecrm, realestateleadcaller, realestateprototype, skillzhub, socialmediacontentplanner, techno_platform_detroit, excel-legacy-leadgen).
+- **Retention (uncommitted work preserved via commit, not stashed)**:
+  - `aicrm`: retained simplified Node/Express CRM prototype (`server.js`, `public/*`, `BUSINESS_PLAN.md`); resolved `.gitignore` merge-conflict marker (union); reverse-merged `origin/main` (v0.14.17 Next.js/Prisma) preserving established feature set — new prototype wired as `npm run start:proto`. No regression.
+  - `realestateleadcaller`, `realestateprototype`: committed agent memory + session stores (`.hypercode`, `.hypernexus`, `data/lancedb` knowledge_memories) per retention policy (memory/session NOT gitignored).
+  - `HyperNexus-VRL-4`: retained `agents.md`. `skillzhub`: built worker binary kept on disk, gitignored (build artifact, not purged).
+  - `HyperNexus` (HyperNexusllc): `local-v1.0.3-work` (+6 v1.0.4 features) backed up to remote `backup/local-v1.0.3-work-v1.0.4-features`. Local main is 3641 behind origin +1 local commit — **not force-merged this cycle** (out of candlestixxx scope, high divergence; see HANDOFF.md).
+
+#### Documentation & Version Governance
+- Regenerated `STRUCTURAL_MAP.md` — now indexes **34 top-level submodules** (was 28) + nested recursive layers (apps/*, mcp-servers/*, JUCE, ultimatepp, etc.).
+- Version bumped `1.0.50 -> 1.0.51` (`VERSION.md`); `ROADMAP.md`, `TODO.md`, `HANDOFF.md` synchronized.
+
 ## [1.0.50] - 2026-11-14
 
 ### Repository Synchronization & Submodule Expansion v1.0.50

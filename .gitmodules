@@ -88,3 +88,15 @@
 [submodule "Spectrum Vision VRL-1 VISION-NEW OPTICS-Phramacutical-Optometrty"]
 	path = Spectrum Vision VRL-1 VISION-NEW OPTICS-Phramacutical-Optometrty
 	url = https://github.com/candlestixxx/Spectrum-Vision-VRL-1-VISION-NEW-OPTICS-Phramacutical-Optometrty.git
+[submodule "FOOM-AI-CRM"]
+	path = FOOM-AI-CRM
+	url = https://github.com/candlestixxx/FOOM-AI-CRM.git
+[submodule "HyperNexus-VRL-4"]
+	path = HyperNexus-VRL-4
+	url = https://github.com/candlestixxx/HyperNexus-VRL-4.git
+[submodule "ww3_game"]
+	path = ww3_game
+	url = https://github.com/UnitedBeatsLLC/ww3_game.git
+[submodule "UnitedBeats_site"]
+	path = UnitedBeats_site
+	url = https://github.com/candlestixxx/UnitedBeats_site.git

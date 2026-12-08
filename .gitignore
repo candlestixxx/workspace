@@ -2,3 +2,6 @@ node_modules/
 .env
 delete_repos.sh
 bobtrader/
+cdp-sync/chrome-profile/
+# PowerShell module analysis cache (transient cache, not memory/session/docs)
+Microsoft/
